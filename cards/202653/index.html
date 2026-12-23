@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026년 53주차 카드뉴스</title><style>@font-face{font-family:'Pretendard';font-weight:400;src:url(fonts/Pretendard-Regular.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Pretendard';font-weight:500;src:url(fonts/Pretendard-Medium.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Pretendard';font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Pretendard';font-weight:700;src:url(fonts/Pretendard-Bold.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Pretendard';font-weight:800;src:url(fonts/Pretendard-ExtraBold.woff2) format('woff2');font-display:block}
+:root{--bg:#121418;--panel:#1c1f25;--panel2:#23272e;--ink:#f1f3f5;--sub:#c5cad1;--mut:#8d949d;--line:#30353d;--red:#E0004D;--redt:#ff4f86;--bar:#4b515b;--pos:#3ddc5a;--neg:#ff6b5e;--hl:rgba(56,189,248,.32);--hlt:#7dd3fc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07080a}
+body{font-family:'Pretendard',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;text-wrap:pretty;font-variant-numeric:tabular-nums}
+ul,ol{list-style:none}a{color:inherit}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;background:var(--bg);color:var(--ink);overflow:hidden}
+.slide.on{display:block}
+.notes{display:none}
+/* 강조: 핵심어 = 형광펜 음영 · 부정 = 빨강 밑줄 · 긍정 = 초록 밑줄 (v1 규칙, 한 줄에 한 곳) */
+b.k{font-weight:700;color:#fff;background:linear-gradient(transparent 52%,var(--hl) 52%);padding:0 2px}
+b.pos{color:var(--pos);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+b.neg{color:var(--neg);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+b.neu{font-weight:800;color:#fff}
+
+.hd{position:absolute;left:56px;right:56px;top:22px;height:28px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--mut)}
+.hd .pri{color:#fff;background:var(--red);padding:2px 9px;font-weight:700}
+.hd .pri.p2{background:#555b66}.hd .pri.p3{background:#0a7a5a}
+.hd .cty{color:var(--redt);font-weight:700}
+.hd .logo{height:21px;margin-left:auto}
+.ttl{position:absolute;left:56px;right:56px;top:58px;font-size:36px;font-weight:800;line-height:1.25;letter-spacing:-.5px;padding-bottom:12px;border-bottom:3px solid var(--red)}
+
+.main{position:absolute;left:56px;right:56px;top:134px;bottom:58px;display:flex;flex-direction:column;gap:18px}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 400px;gap:32px}
+.sec-h{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between}
+.sec-h small{font-size:13px;font-weight:600}
+
+/* 주요 내용: 위 = 과거, 아래 = 최근. 노드가 아래로 갈수록 밝아지고 끝에 화살촉 */
+.list{display:flex;flex-direction:column;min-height:0}
+.list ul{flex:1;display:flex;flex-direction:column}
+.it{position:relative;flex:1 1 0;max-height:122px;display:grid;grid-template-columns:62px 1fr;column-gap:44px;align-content:start;padding:8px 12px 8px 0}
+.it[data-art]{cursor:pointer}.it[data-art]:hover{background:var(--panel)}
+.it .w{font-size:16px;font-weight:700;color:var(--mut);text-align:right;padding-top:3px}
+.it .t{font-size:21px;font-weight:600;line-height:1.35}
+.it .d{font-size:16.5px;color:var(--sub);line-height:1.45;margin-top:3px}
+.it .s{font-size:13px;color:var(--mut);white-space:nowrap;border-bottom:1px solid #555;margin-left:10px;text-decoration:none}
+.it i{position:absolute;left:78px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--c,#6c727c)}
+.it.review i{background:var(--bg);border:2.5px solid var(--c,#6c727c)}
+.it:before,.it:after{content:'';position:absolute;left:83px;border-left:2.5px solid #6c727c}
+.it:before{top:0;height:17px}
+.it:after{top:29px;bottom:0}
+.it.review:before,.it.nxrev:after{border-left-style:dashed}
+.it:first-child:before{display:none}
+.it.last{--c:var(--redt)}
+.it.last i{width:16px;height:16px;left:76px;top:15px;box-shadow:0 0 0 4px rgba(255,79,134,.25)}
+.it.last:after{top:33px;bottom:auto;height:22px;border-color:var(--redt)}
+.it.last.review:after{border-left-style:dashed}
+.it.last .arr{position:absolute;left:77px;top:53px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--redt)}
+.it.last .w{color:var(--redt)}
+.it.last .w b{display:block;font-size:12px;font-weight:800;margin-top:2px}
+
+/* 우측: 근거 숫자 + 참고 */
+.side{display:flex;flex-direction:column;gap:14px;min-height:0;padding-left:30px;border-left:1px solid var(--line)}
+.viz[data-art]{cursor:pointer}
+.vimg img{display:block;width:100%;max-height:250px;object-fit:cover;margin-top:6px}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.row{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px}
+.row .lb{font-size:17px;font-weight:600;color:var(--sub);text-align:right;line-height:1.2}
+.row .tr{position:relative;height:46px}
+.row .fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
+.row.hl .fill{background:var(--red)}
+.row .v{position:absolute;top:50%;transform:translateY(-50%);font-size:25px;font-weight:800;white-space:nowrap;color:#fff}
+.row .v.in{right:12px}
+.row .v.out{left:calc(var(--w) + 10px)}
+.callout{margin-top:12px;font-size:20px;font-weight:800;color:var(--hlt)}
+.viz-f{margin-top:4px;font-size:13px;color:var(--mut);line-height:1.4}
+.refs{background:var(--panel);padding:12px 16px 10px;margin-top:6px}
+.refs li{position:relative;padding:5px 0 5px 14px;font-size:16px;line-height:1.4;color:var(--sub);border-top:1px solid var(--line)}
+.refs li:first-child{border-top:0}
+.refs li:before{content:'';position:absolute;left:0;top:14px;width:5px;height:5px;background:var(--mut)}
+.refs li[data-art]{cursor:pointer}
+.refs .s{font-size:12px;color:var(--mut);margin-left:6px;white-space:nowrap;text-decoration:none;border-bottom:1px solid #555}
+
+.ins{background:var(--panel2);padding:14px 24px;display:grid;grid-template-columns:92px 1fr;align-items:start}
+.ins-h{font-size:19px;font-weight:800;color:var(--redt);padding-top:2px}
+.ins li{position:relative;padding-left:18px;font-size:21px;line-height:1.45;margin:2px 0}
+.ins li:before{content:'-';position:absolute;left:0;color:var(--mut)}
+.ins .us{display:inline-block;font-size:15px;font-weight:700;color:#fff;background:var(--red);padding:1px 8px;margin-right:8px;vertical-align:2px}
+
+.ft{position:absolute;left:56px;right:56px;bottom:18px;display:flex;align-items:center;gap:22px;font-size:14px;color:var(--mut)}
+.ft .lg{display:flex;gap:14px;align-items:center}
+.ft .lg em{display:inline-block;width:24px;border-top:2.5px solid #8d949d;vertical-align:middle;margin-right:6px}
+.ft .lg em.d{border-top-style:dashed}
+.ft .pg{margin-left:auto;font-size:16px;font-weight:700;color:var(--sub)}
+.rail{position:absolute;left:0;right:0;bottom:0;height:7px;display:flex;gap:3px;background:var(--bg)}
+.rail span{flex:1;background:#3a1b27}
+.rail span.on{background:var(--red)}
+
+.cover .logo{position:absolute;right:56px;top:34px;height:28px}
+.cv-t{position:absolute;left:64px;top:68px;font-size:46px;font-weight:800;letter-spacing:-1px}
+.cv-p{position:absolute;left:64px;top:134px;font-size:21px;font-weight:600;color:var(--sub)}
+.cv-tb{position:absolute;left:64px;right:64px;top:188px;border-top:3px solid var(--red)}
+.cv-tb li{display:grid;grid-template-columns:58px 1fr auto;align-items:center;min-height:78px;border-bottom:1px solid var(--line);gap:14px;cursor:pointer}
+.cv-tb li:hover{background:var(--panel)}
+.cv-tb .n{font-size:24px;font-weight:800;color:var(--redt)}
+.cv-tb .h{font-size:25px;font-weight:700;line-height:1.3}
+.cv-tb .g{font-size:15px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center}
+.cv-tb .g .us{color:#fff;background:var(--red);padding:1px 8px;font-weight:700}
+.cv-tb.tight li{min-height:44px}.cv-tb.tight .n{font-size:20px}.cv-tb.tight .h{font-size:21px}
+.cv-f{position:absolute;left:64px;right:64px;bottom:20px;display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.cv-f .pg{margin-left:auto;font-size:16px;font-weight:700;color:var(--sub)}
+
+#art{position:absolute;inset:0;display:none;z-index:10}
+#art.on{display:block}
+#art .bg{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.ap{position:absolute;left:72px;right:72px;top:32px;bottom:32px;background:var(--panel);border:1px solid var(--line);display:none;grid-template-rows:auto 1fr;box-shadow:0 12px 48px rgba(0,0,0,.6)}
+.ap.on{display:grid}
+.ap-h{padding:20px 32px 14px;border-bottom:3px solid var(--red);position:relative}
+.ap-m{font-size:15px;font-weight:600;color:var(--mut);display:flex;gap:14px;align-items:center}
+.ap-m a{border-bottom:1px solid #666;text-decoration:none}
+.ap-x{position:absolute;right:24px;top:16px;font:600 15px 'Pretendard',sans-serif;color:var(--sub);background:var(--panel2);border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.ap-t{font-size:27px;font-weight:800;line-height:1.3;margin-top:6px;padding-right:90px}
+.ap-s{font-size:17px;color:var(--sub);margin-top:6px;line-height:1.4}
+.ap-c{overflow:auto;padding:20px 32px 28px;display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+.ap-c.noimg{grid-template-columns:minmax(0,860px)}
+.ap-c .nt{font-size:14px;color:var(--mut);margin-bottom:10px}
+.ap-c p{font-size:19px;line-height:1.75;margin-bottom:14px;color:#e4e7eb}
+.ap-c h4{font-size:19px;font-weight:800;margin:20px 0 8px}
+.ap-c mark{background:var(--hl);color:#fff;font-weight:600;padding:0 2px}
+.ap-c figure{margin-bottom:16px}
+.ap-c figure img{width:100%;display:block}
+.ap-c figcaption{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.4}
+.ap-c .pics{position:sticky;top:0}
+.ap-c table{border-collapse:collapse;width:100%;margin:4px 0 6px;font-size:16px}
+.ap-c th,.ap-c td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.4}
+.ap-c th{background:var(--panel2);font-weight:700}
+.ap-c .tcap{font-size:13px;color:var(--mut);margin-bottom:16px}
+
+body.pv{background:#1b1b1b;color:#eee}
+body.pv #stage{left:24px;top:24px;transform-origin:0 0}
+body.pv #pv{display:grid}
+#pv{display:none;position:fixed;top:24px;bottom:24px;right:24px;width:var(--pvw);grid-template-rows:auto auto 1fr;gap:16px;font-family:'Pretendard',sans-serif}
+#pv .clock{display:flex;justify-content:space-between;font-size:22px;font-weight:700}
+#pv .clock b{font-size:34px}
+#pv .next{font-size:17px;color:#aaa;border-top:1px solid #444;padding-top:10px}
+#pv .next b{display:block;color:#eee;font-size:21px;margin-top:4px}
+#pv .nt{overflow:auto;border-top:1px solid #444;padding-top:12px}
+#pv .nt p{font-size:23px;line-height:1.55;margin-bottom:14px}
+.hint{position:fixed;right:14px;bottom:12px;font:13px 'Pretendard',sans-serif;color:#777;opacity:0;transition:opacity .3s}
+body:not(.pv):hover .hint{opacity:.9}
+</style></head>
+<body data-pub="1"><div id="stage"><section class="slide cover" data-h="가전 산업 주간 동향">
+  <img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN">
+  <h1 class="cv-t">가전 산업 주간 동향</h1>
+  <p class="cv-p">2026년 53주차 · 12/14(월) ~ 12/23(수) · 컨센서스 회의</p>
+  <ol class="cv-tb tight"><li data-go="1"><span class="n">01</span><span class="h">LG TV 매각설 반년, 매각은 부인·생산 재편은 진행</span><span class="g">1순위 LG전자<span class="us">당사</span></span></li><li data-go="2"><span class="n">02</span><span class="h">中 TV 2강, 출하 합계로 삼성·LG 두 분기 연속 추월</span><span class="g">1순위 가전업계 · 중국<span class="us">당사</span></span></li><li data-go="3"><span class="n">03</span><span class="h">LG·삼성 가전 원가 기준, 중국 업체 수준으로 이동</span><span class="g">2순위 LG전자<span class="us">당사</span></span></li><li data-go="4"><span class="n">04</span><span class="h">대미 수출 관세, 조립지보다 부품 국적이 변수로</span><span class="g">2순위 LG전자</span></li><li data-go="5"><span class="n">05</span><span class="h">中 가전업체, 태국을 수출 생산 거점으로 확대</span><span class="g">2순위 가전업계 · 태국<span class="us">당사</span></span></li><li data-go="6"><span class="n">06</span><span class="h">中·튀르키예 가전업체 이집트 증설 지속, 핵심 부품은 수입</span><span class="g">2순위 가전업계 · 이집트<span class="us">당사</span></span></li><li data-go="7"><span class="n">07</span><span class="h">AI 냉각 수요에 삼성은 인수, LG는 자체 기술·증설</span><span class="g">2순위 가전업계<span class="us">당사</span></span></li><li data-go="8"><span class="n">08</span><span class="h">유럽·북미 가전 구조조정, 감원·생산 이전 잇따라</span><span class="g">3순위 가전업계 · 유럽·북미</span></li></ol>
+  <footer class="cv-f"><span>기획실 · 작성 2026-12-23(수)</span><span class="pg">1 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="LG TV 매각설 반년, 매각은 부인·생산 재편은 진행">
+  <header class="hd"><span class="pri p1">1순위</span><span>LG전자</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">LG TV 매각설 반년, 매각은 부인·생산 재편은 진행</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it review"><i></i><span class="w">5/28</span><div class="c"><div class="t">LG–하이센스 <b class="k">TV 사업 매각 논의</b> 보도</div><div class="d">베이징 고위층 회동 보도. LG·하이센스 측 모두 부인<a class="s" href="https://kr.investing.com/news/stock-market-news/article-1963179" target="_blank" rel="noopener">EBN 5/28</a></div></div></li><li class="it done"><i></i><span class="w">11/19</span><div class="c"><div class="t">MS본부장에 <b class="k">그룹 전략통</b> 이상우 사장</div><div class="d">7년 만의 교체. 같은 날 LG디스플레이 OLED 3조 투자 철회<a class="s" href="https://www.asiatime.co.kr/article/20261123500342" target="_blank" rel="noopener">아시아타임즈 11/22</a></div></div></li><li class="it done nxrev"><i></i><span class="w">11/23</span><div class="c"><div class="t">폴란드 므와바 TV 라인 축소, <b class="k">759명</b> 감원 신고</div><div class="d">LG 460명 포함. 보급형 물량 이전 후보로 이집트 거론<a class="s" href="https://www.newspim.com/news/view/20261123000536" target="_blank" rel="noopener">뉴스핌 11/23</a></div></div></li><li class="it review"><i></i><span class="w">12/3</span><div class="c"><div class="t">LG–BOE <b class="k">LCD TV 외주화</b> 논의 보도</div><div class="d">하이얼과도 접촉 보도. LG·BOE 모두 부인<a class="s" href="https://www.mt.co.kr/industry/2026/12/03/2026120313490312921" target="_blank" rel="noopener">머니투데이 12/3</a></div></div></li><li class="it done last"><i></i><span class=arr></span><span class="w">12/23<b>최근</b></span><div class="c"><div class="t">LG TV 생산 3년 새 <b class="k">21% 감소</b></div><div class="d">'22년 2,215만→'25년 1,759만 대, 올해 가동률 72.2%<a class="s" href="https://dealsite.co.kr/articles/175110" target="_blank" rel="noopener">딜사이트 12/23</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">LG MS사업본부 영업이익 (단위 억원)</div><div class="bars"><div class="row"><div class="lb">1분기</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">3,718</span></div></div></div><div class="row"><div class="lb">2분기</div><div class="tr" style="--w:59.0%"><div class="fill" style="width:59.0%"><span class="v in">2,194</span></div></div></div><div class="row hl"><div class="lb">3분기</div><div class="tr" style="--w:39.5%"><div class="fill" style="width:39.5%"></div><span class="v out">1,467</span></div></div></div><div class="callout">1분기 대비 약 61% 감소</div><div class="viz-f">&#x27;25년 연간 7,509억원 적자 · 뉴스핌 11/23</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>IBK, MS 4분기 <b class="k">영업손실 1,053억원</b> 추산<a class="s" href="https://www.financialpost.co.kr/news/articleView.html?idxno=306547" target="_blank" rel="noopener">파이낸셜포스트 12/14</a></li><li>中 업계 'LG, 하이센스 등에 인수 타진' 발언(미확인)<a class="s" href="https://www.yicai.com/news/103467150.html" target="_blank" rel="noopener">제일재경 12/3</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>매각은 양측 모두 부인, <b class="neg">보급형 외주와 저비용 거점 생산</b>은 진행형</li><li><span class="us">당사 · EG 법인</span>TV 생산지 재편에 이집트 거론, LG 이집트 공장 품목 변화 확인 검토</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">2 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="中 TV 2강, 출하 합계로 삼성·LG 두 분기 연속 추월">
+  <header class="hd"><span class="pri p1">1순위</span><span>가전업계</span><span>·</span><span class="cty">중국</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">中 TV 2강, 출하 합계로 삼성·LG 두 분기 연속 추월</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done"><i></i><span class="w">12/4</span><div class="c"><div class="t">3분기 TCL·하이센스 출하 합계, <b class="k">삼성·LG 합계 추월</b></div><div class="d">1,493만 대 대 1,460만 대, 상반기 이어 두 번째<a class="s" href="https://www.hankookilbo.com/news/article/A2026120416070001114" target="_blank" rel="noopener">한국일보 12/4</a></div></div></li><li class="it done"><i></i><span class="w">12/7</span><div class="c"><div class="t">EU, TCL의 <b class="k">소니 TV 사업 인수</b> 승인</div><div class="d">TCL 51%·소니 49% 합작, '27년 4월 출범 목표<a class="s" href="https://sateconomy.co.kr/news/view/1065596490096379" target="_blank" rel="noopener">토요경제 12/10</a></div></div></li><li class="it done"><i></i><span class="w">12/17</span><div class="c"><div class="t">삼성 TV·가전 전략회의, TCL과 격차 <b class="k">100만 대 이내</b></div><div class="d">내년 무게중심은 출하 순위보다 수익성<a class="s" href="https://biz.chosun.com/it-science/ict/2026/12/17/P255MPKLAVDTVOLMW6XRITBOIA/" target="_blank" rel="noopener">조선비즈 12/17</a></div></div></li><li class="it done last"><i></i><span class=arr></span><span class="w">12/19<b>최근</b></span><div class="c"><div class="t">하이센스가전, 회계 처리로 <b class="k">시정명령</b></div><div class="d">채무 과소 계상 지적. 총부채 '20년 274억→515억 위안<a class="s" href="https://www.etnews.com/20261219000026" target="_blank" rel="noopener">전자신문 12/19</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">3분기 세계 TV 출하량 (단위 만 대)</div><div class="bars"><div class="row"><div class="lb">삼성</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">840</span></div></div></div><div class="row"><div class="lb">TCL</div><div class="tr" style="--w:89.0%"><div class="fill" style="width:89.0%"><span class="v in">748</span></div></div></div><div class="row"><div class="lb">하이센스</div><div class="tr" style="--w:88.7%"><div class="fill" style="width:88.7%"><span class="v in">745</span></div></div></div><div class="row hl"><div class="lb">LG</div><div class="tr" style="--w:73.8%"><div class="fill" style="width:73.8%"><span class="v in">620</span></div></div></div></div><div class="callout">세계 출하 4,794만 대(-3.6%)</div><div class="viz-f">트렌드포스 · 한국일보 12/4</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>LG TV 평균판매가격 <b class="k">+10.6%</b><a class="s" href="https://www.hankookilbo.com/news/article/A2026120416070001114" target="_blank" rel="noopener">한국일보 12/4</a></li><li>TCL, 프리미엄 TV 3위(19%)<a class="s" href="https://sateconomy.co.kr/news/view/1065596490096379" target="_blank" rel="noopener">토요경제 12/10</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>中 업체가 물량에 이어 <b class="neg">프리미엄 브랜드</b>까지 확보하는 구도</li><li><span class="us">당사 · 전 법인</span>LG TV 이익 감소로 부품 단가 압박 가능성, TV 관련 품목 비중 확인 검토</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">3 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="LG·삼성 가전 원가 기준, 중국 업체 수준으로 이동">
+  <header class="hd"><span class="pri p2">2순위</span><span>LG전자</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">LG·삼성 가전 원가 기준, 중국 업체 수준으로 이동</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done nxrev"><i></i><span class="w">5월</span><div class="c"><div class="t">삼성, 저수익 품목 <b class="k">OEM·ODM 전환</b> 방침</div><div class="d">OEM·ODM(주문자·제조자 개발생산). 식기세척기·전자레인지 등 대상, 1989년부터 전자레인지를 만든 말레이시아 공장 폐쇄 추진<a class="s" href="https://www.the-today.com/news/articleView.html?idxno=95548" target="_blank" rel="noopener">더투데이 12/22</a></div></div></li><li class="it review"><i></i><span class="w">12/4</span><div class="c"><div class="t">삼성, 최상위 로봇청소기 <b class="k">中 위탁생산 검토</b></div><div class="d">전파 인증에 제조자를 中 동관 CE링크로 등록(기존 베트남 생산). 회사는 확정 아니라는 입장<a class="s" href="https://dealsite.co.kr/articles/174884" target="_blank" rel="noopener">딜사이트 12/21</a></div></div></li><li class="it done nxrev"><i></i><span class="w">12/17</span><div class="c"><div class="t">LG, 中 타이저우 냉장고·압축기 공장 <b class="k">자동화 164억원</b></div><div class="d">생산효율 10% 향상 목표, 현지 인력 2,174→2,134명. 3년간 누적 384억원·184명 감원<a class="s" href="https://www.bloter.net/news/articleView.html?idxno=681643" target="_blank" rel="noopener">블로터 12/17</a></div></div></li><li class="it review last"><i></i><span class=arr></span><span class="w">12/22<b>최근</b></span><div class="c"><div class="t">LG, 中 JDM 업체의 <b class="k">부품 조달 조건</b>을 자체 공장에 적용 구상</div><div class="d">JDM(공동개발생산) 과정에서 부품별 공급사·매입가를 파악해 기존 구매 조건 재점검<a class="s" href="https://dealsite.co.kr/articles/174975" target="_blank" rel="noopener">딜사이트 12/22</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">LG·中 공동개발(JDM) 제품 유럽 판매가</div><div class="bars"><div class="row hl"><div class="lb">LG×中 JDM</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">500달러</span></div></div></div><div class="row"><div class="lb">中 경쟁품</div><div class="tr" style="--w:80.0%"><div class="fill" style="width:80.0%"><span class="v in">400달러</span></div></div></div></div><div class="callout">가격 차 약 100달러</div><div class="viz-f">&#x27;25년 출시 · 9kg 드럼세탁기(스카이워스) · 400L 냉장고(오쿠마) · 딜사이트 12/22</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>삼성 VD·DA 3분기 영업손실 <b class="k">2,000억원</b> (직전 분기 100억원)<a class="s" href="https://dealsite.co.kr/articles/174884" target="_blank" rel="noopener">딜사이트 12/21</a></li><li>삼성 DX 영업이익 '21년 17.3조 → '25년 <b class="k">1.9조</b><a class="s" href="https://www.the-today.com/news/articleView.html?idxno=95548" target="_blank" rel="noopener">더투데이 12/22</a></li><li>LG JDM, '24년 로봇청소기 → '25년 냉장고·세탁기로 확대<a class="s" href="https://dealsite.co.kr/articles/174975" target="_blank" rel="noopener">딜사이트 12/22</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>양사 모두 저수익 품목은 외부 생산, 자체 공장 원가는 <b class="neg">중국 업체 수준</b>이 목표</li><li><span class="us">당사 · 전 법인</span>LG 납품 단가가 <b class="neg">中 협력사 가격과 비교</b>될 수 있음, 품목별 원가 근거 검토</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">4 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="대미 수출 관세, 조립지보다 부품 국적이 변수로">
+  <header class="hd"><span class="pri p2">2순위</span><span>LG전자</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">대미 수출 관세, 조립지보다 부품 국적이 변수로</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done"><i></i><span class="w">11/25</span><div class="c"><div class="t">美 USTR, 베트남에 <b class="k">최고 35% 관세</b> 제시</div><div class="d">USTR(미 무역대표부). 무역협정 체결 시 20%로 낮추겠다는 방침<a class="s" href="https://biz.sbs.co.kr/article/20000352924" target="_blank" rel="noopener">SBS Biz 12/15</a></div></div></li><li class="it done"><i></i><span class="w">12/8</span><div class="c"><div class="t">삼성 베트남, 현지 기업 <b class="k">약 100곳</b> 1차 협력사 편입</div><div class="d">'30년까지, 베트남 산업무역부와 MOU(양해각서). 현 1·2차 협력사 340곳은 대부분 포장재·인쇄물, 스마트공장·금형·자동화 지원<a class="s" href="https://www.ajunews.com/view/20261216155836804" target="_blank" rel="noopener">아주경제 12/17</a></div></div></li><li class="it done nxrev"><i></i><span class="w">12/14</span><div class="c"><div class="t">美·베트남 공동성명, <b class="k">관세 회피 방지</b>·수출통제 협력</div><div class="d">中 제품의 베트남 경유 우회수출 차단 목적. 베트남산 적용 세율은 미공개<a class="s" href="https://biz.sbs.co.kr/article/20000352924" target="_blank" rel="noopener">SBS Biz 12/15</a></div></div></li><li class="it review last"><i></i><span class=arr></span><span class="w">추진<b>최근</b></span><div class="c"><div class="t">LG 하이퐁, 차량용 부품 조립라인 <b class="k">47→61개</b></div><div class="d">연 생산능력 약 77% 확대. '20년 中 쿤산법인 청산 후 물량을 하이퐁으로 이전<a class="s" href="https://www.ajunews.com/view/20261216155836804" target="_blank" rel="noopener">아주경제 12/17</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">1분기 대미 수출 실효관세율</div><div class="bars"><div class="row"><div class="lb">중국</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">26.4%</span></div></div></div><div class="row hl"><div class="lb">베트남</div><div class="tr" style="--w:37.5%"><div class="fill" style="width:37.5%"></div><span class="v out">9.9%</span></div></div></div><div class="callout">베트남산 새 관세율은 미공개</div><div class="viz-f">협정 이후 적용 세율 발표 전 · SBS Biz 12/15</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>삼성 베트남 4개 법인 상반기 매출 <b class="k">352억달러</b> (+21%), 베트남 수출의 12%<a class="s" href="https://www.ajunews.com/view/20261216155836804" target="_blank" rel="noopener">아주경제 12/17</a></li><li>LG이노텍 하이퐁 1.2조('29년까지), LG디스플레이 1.55조('28년까지) 투자<a class="s" href="https://www.ajunews.com/view/20261216155836804" target="_blank" rel="noopener">아주경제 12/17</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>관세 기준이 <b class="neg">부품 국적</b>으로, 베트남 공장의 中 부품 비중이 원가 변수</li><li>삼성의 현지 부품사 육성으로 <b class="neg">韓 협력사 몫 축소</b> 가능성</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">5 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="中 가전업체, 태국을 수출 생산 거점으로 확대">
+  <header class="hd"><span class="pri p2">2순위</span><span>가전업계</span><span>·</span><span class="cty">태국</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">中 가전업체, 태국을 수출 생산 거점으로 확대</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done"><i></i><span class="w">12/15</span><div class="c"><div class="t">하이얼, '27년 태국 에어컨 <b class="k">점유율 15%</b> 목표</div><div class="d">가정용은 촌부리에서 전량 생산, 라용 상업용 투자 지속<a class="s" href="https://www.thailand-business-news.com/news/345859-haier-targets-thailands-no-1-ac-position-with-bt500m-investment-in-2027" target="_blank" rel="noopener">Thailand Business News 12/15</a></div></div></li><li class="it done nxrev"><i></i><span class="w">12/21</span><div class="c"><div class="t">하이센스 촌부리 공장 개소, 1단계 <b class="k">68억 바트</b></div><div class="d">80% 이상 수출, 세탁조·모터 등 부품 52% 태국 조달<a class="s" href="https://www.prachachat.net/economic/news-2113526" target="_blank" rel="noopener">프라차차트 12/21</a></div></div></li><li class="it review last"><i></i><span class=arr></span><span class="w">추진<b>최근</b></span><div class="c"><div class="t">하이센스, '28년 초 2단계로 <b class="k">연 900만 대</b> 이상</div><div class="d">상업용 에어컨·냉동고 추가, 판매는 미주 중심<a class="s" href="https://www.matichon.co.th/economy/news_6022196" target="_blank" rel="noopener">마띠촌 12/22</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">하이센스 태국 1단계 투자 (단위 억 바트)</div><div class="bars"><div class="row"><div class="lb">라용</div><div class="tr" style="--w:44.7%"><div class="fill" style="width:44.7%"><span class="v in">21</span></div></div></div><div class="row hl"><div class="lb">촌부리</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">47</span></div></div></div></div><div class="callout">부품 현지 조달 연 20억 바트 이상</div><div class="viz-f">라용은 SNC그룹 공장 인수 · 프라차차트 12/21</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>하이센스 아세안 상반기 매출 <b class="k">+27.7%</b> (냉장고 +43.9%)<a class="s" href="https://www.matichon.co.th/economy/news_6022196" target="_blank" rel="noopener">마띠촌 12/22</a></li><li>태국 전기전자 투자 신청 1~9월 262건·1,894억 바트(+7%)<a class="s" href="https://www.prachachat.net/economic/news-2113526" target="_blank" rel="noopener">프라차차트 12/21</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>中 업체가 태국을 <b class="neg">대미·글로벌 수출 기지</b>로 삼는 흐름</li><li><span class="us">당사 · TH 법인</span>中 업체 현지 조달 확대, TH 법인 주변 부품 수요 변화 확인 검토</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">6 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="中·튀르키예 가전업체 이집트 증설 지속, 핵심 부품은 수입">
+  <header class="hd"><span class="pri p2">2순위</span><span>가전업계</span><span>·</span><span class="cty">이집트</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">中·튀르키예 가전업체 이집트 증설 지속, 핵심 부품은 수입</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done"><i></i><span class="w">11/17</span><div class="c"><div class="t">하이얼 이집트 2단계 가동, <b class="k">7,000만 달러</b></div><div class="d">냉장고·냉동고 연 50만 대, 4년 내 매출 5억 달러 목표<a class="s" href="https://www.egyin.com/article/167881/" target="_blank" rel="noopener">Egyin 12/20</a></div></div></li><li class="it done"><i></i><span class="w">12/16</span><div class="c"><div class="t">완허(Vanward), 이집트 투자 상한 <b class="k">1.8배</b>로 증액</div><div class="d">온수기 부품·완제품 공장, 증액분은 설비·금형 등<a class="s" href="https://m.sohu.com/a/1115738772_122014422" target="_blank" rel="noopener">신랑재경 12/16</a></div></div></li><li class="it done"><i></i><span class="w">12/20</span><div class="c"><div class="t">이집트 가전 공장, 투입재 <b class="k">45~50% 수입</b></div><div class="d">강판이 제품의 약 70%, 세이프가드 관세로 가격 5~7% 상승<a class="s" href="https://www.egyin.com/article/167881/" target="_blank" rel="noopener">Egyin 12/20</a></div></div></li><li class="it done last"><i></i><span class=arr></span><span class="w">12/22<b>최근</b></span><div class="c"><div class="t">튀르키예 기업 이집트 이전, 베코 공장 <b class="k">1.1억 달러</b></div><div class="d">냉장고·오븐·식기세척기, 생산의 60% 이상 수출 목표<a class="s" href="https://www.mepanews.com/turkiyeden-misira-sanayi-gocu-turk-sirketleri-neden-uretim-ussunu-degistiriyor-81186h.htm" target="_blank" rel="noopener">MEPA News 12/22</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">이집트 내 외국 가전업체 투자 (단위 만 달러)</div><div class="bars"><div class="row"><div class="lb">하이얼(누적)</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">1억8,500</span></div></div></div><div class="row"><div class="lb">베코</div><div class="tr" style="--w:59.5%"><div class="fill" style="width:59.5%"><span class="v in">1억1,000</span></div></div></div><div class="row hl"><div class="lb">하이센스</div><div class="tr" style="--w:20.5%"><div class="fill" style="width:20.5%"></div><span class="v out">3,800</span></div></div></div><div class="callout">핵심 부품은 주로 수입</div><div class="viz-f">하이센스는 TV 공장(아인소크나) · Egyin 12/20</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>강판 세이프가드, 아연도금 <b class="k">13.5%</b> 또는 톤당 90달러<a class="s" href="https://www.egyin.com/article/167881/" target="_blank" rel="noopener">Egyin 12/20</a></li><li>이집트 내 튀르키예 기업 1,869곳, 투자 9.2억 달러<a class="s" href="https://www.mepanews.com/turkiyeden-misira-sanayi-gocu-turk-sirketleri-neden-uretim-ussunu-degistiriyor-81186h.htm" target="_blank" rel="noopener">MEPA News 12/22</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>세트 업체 증설이 이어지나 컴프레서·기판 등 <b class="neg">고가 부품은 수입</b></li><li><span class="us">당사 · EG 법인</span>현지 세트 업체 증설 지속, EG 법인 협력 대상 범위 확인 검토</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">7 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="AI 냉각 수요에 삼성은 인수, LG는 자체 기술·증설">
+  <header class="hd"><span class="pri p2">2순위</span><span>가전업계</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">AI 냉각 수요에 삼성은 인수, LG는 자체 기술·증설</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done"><i></i><span class="w">12/15</span><div class="c"><div class="t">삼성·LG, <b class="k">공조 조직 강화</b></div><div class="d">삼성은 공조 사업팀, LG는 산업용 공조 사업부 신설<a class="s" href="https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308368" target="_blank" rel="noopener">그린포스트코리아 12/15</a></div></div></li><li class="it done"><i></i><span class="w">12/16</span><div class="c"><div class="t">美 데이터센터 75%, <b class="k">냉각 투자 확대</b> 예상</div><div class="d">IDC 조사. 46%는 신규 공급사 검토·사용<a class="s" href="https://www.newspim.com/news/view/20261216000497" target="_blank" rel="noopener">뉴스핌 12/16</a></div></div></li><li class="it done nxrev"><i></i><span class="w">12/21</span><div class="c"><div class="t">트레인, 냉각 업체 BAC <b class="k">67.5억 달러</b>에 인수</div><div class="d">삼성 모덱서스 인수 발표 12일 만<a class="s" href="https://www.etnews.com/20261222000306" target="_blank" rel="noopener">전자신문 12/22</a></div></div></li><li class="it review last"><i></i><span class=arr></span><span class="w">추진<b>최근</b></span><div class="c"><div class="t">LG, 버지니아·평택·창원 <b class="k">칠러 라인 2,200억원</b></div><div class="d">버지니아는 내년 상반기 가동. 냉각 누적 수주 3조원<a class="s" href="https://www.mt.co.kr/industry/2026/12/22/2026122213313025411" target="_blank" rel="noopener">머니투데이 12/22</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">세계 데이터센터 냉각시장 (단위 억 달러)</div><div class="bars"><div class="row"><div class="lb">&#x27;26년</div><div class="tr" style="--w:38.6%"><div class="fill" style="width:38.6%"></div><span class="v out">210</span></div></div><div class="row hl"><div class="lb">&#x27;34년</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">544</span></div></div></div></div><div class="callout">연평균 12.6% 성장 전망</div><div class="viz-f">삼일PwC · 그린포스트코리아 12/15</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>신규 냉각 공급사 검증에 <b class="k">1년 이상</b> 걸린다는 응답 39%<a class="s" href="https://www.mt.co.kr/industry/2026/12/22/2026122213313025411" target="_blank" rel="noopener">머니투데이 12/22</a></li><li>LG CDU, 600kW·1MW·2.6MW급 엔비디아 규격 승인<a class="s" href="https://www.mt.co.kr/industry/2026/12/22/2026122213313025411" target="_blank" rel="noopener">머니투데이 12/22</a></li><li>LG 오소 인수 2,164억원, 오소 영업이익 2년 새 84% 감소<a class="s" href="https://www.insightkorea.co.kr/news/articleView.html?idxno=262007" target="_blank" rel="noopener">인사이트코리아 12/22</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>공조 경쟁 축이 <b class="pos">AI 냉각</b>으로 이동, 대형 인수 연이어</li><li><span class="us">당사 · KR 법인</span>LG 국내 칠러 증설에 따른 창원 생산라인 재배치 영향 확인 검토</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">8 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><section class="slide card" data-h="유럽·북미 가전 구조조정, 감원·생산 이전 잇따라">
+  <header class="hd"><span class="pri p3">3순위</span><span>가전업계</span><span>·</span><span class="cty">유럽·북미</span><img class="logo" src="img/shinshin-logo-dark.png" alt="SHINSHIN"></header>
+  <h2 class="ttl">유럽·북미 가전 구조조정, 감원·생산 이전 잇따라</h2>
+  <div class="main"><div class="body"><div class="list"><div class="sec-h"><span>주요 내용</span><small>위에서 아래로 시간순</small></div><ul><li class="it done"><i></i><span class="w">12/14</span><div class="c"><div class="t">BSH 네프 브레텐 공장 <b class="k">24시간 파업</b></div><div class="d">'28년 1분기 생산 종료 예정, 약 1,000명 영향<a class="s" href="https://www.kbbreview.com/89350/news/neff-factory-workers-strike-over-site-closure-plans/" target="_blank" rel="noopener">kbbreview 12/17</a></div></div></li><li class="it done"><i></i><span class="w">12/16</span><div class="c"><div class="t">월풀, 메리티지 홈즈 <b class="k">독점 공급권</b> 삼성에 넘김</div><div class="d">2012년부터의 거래. 올해 초 다른 건설사는 LG로(RBC)<a class="s" href="https://www.investing.com/news/analyst-ratings/whirlpool-stock-rating-reiterated-underperform-by-rbc-on-builder-channel-loss-93CH-5090803" target="_blank" rel="noopener">Investing.com 12/16</a></div></div></li><li class="it done"><i></i><span class="w">12/18</span><div class="c"><div class="t">베코 이탈리아 카시네타, 오븐 <b class="k">34만→25.7만 대</b></div><div class="d">노조는 베코 제품의 폴란드·루마니아 생산 비판<a class="s" href="https://ameve.eu/beko-a-cassinetta-calo-produzione-e-allarme-per-il-futuro-del-sito/" target="_blank" rel="noopener">AmeVe Blog  12/19</a></div></div></li><li class="it done"><i></i><span class="w">12/21</span><div class="c"><div class="t">아르첼릭, 신용등급 <b class="k">48일 새 세 번째 강등</b></div><div class="d">피치·S&P(11월)에 이어 JCR유라시아, 매출 실질 -11.5%<a class="s" href="https://www.patronlardunyasi.com/fitch-ve-s-pden-sonra-jcr-eurasia-da-arcelikin-notunu-indirdi-48-gunde-ucuncu-darbe" target="_blank" rel="noopener">Patronlar Dünyası 12/21</a></div></div></li><li class="it done last"><i></i><span class=arr></span><span class="w">12/22<b>최근</b></span><div class="c"><div class="t">일렉트로룩스 이탈리아 수세가나 <b class="k">172명</b> 감원 절차</div><div class="d">연구개발 사무직 165명·생산직 7명<a class="s" href="https://www.ansa.it/veneto/notizie/2026/12/22/al-via-il-piano-di-172-licenziamenti-per-electrolux-susegana_196c3556-07cf-4dcf-a3ba-53d1ff3d4c27.html" target="_blank" rel="noopener">ANSA 12/22</a></div></div></li></ul></div><div class="side"><div class="viz"><div class="sec-h">베코 카시네타 공장 오븐 생산 (단위 만 대)</div><div class="bars"><div class="row"><div class="lb">이전</div><div class="tr" style="--w:100.0%"><div class="fill" style="width:100.0%"><span class="v in">34</span></div></div></div><div class="row hl"><div class="lb">현재</div><div class="tr" style="--w:75.6%"><div class="fill" style="width:75.6%"><span class="v in">25.7</span></div></div></div></div><div class="callout">약 24% 감소</div><div class="viz-f">이탈리아 바레세주 · AmeVe Blog  12/19</div></div><div class="refs"><div class="sec-h">참고</div><ul><li>월풀 5년 CDS 스프레드 <b class="k">1,340bp</b>, RBC 목표가 15달러<a class="s" href="https://www.investing.com/news/analyst-ratings/whirlpool-stock-rating-reiterated-underperform-by-rbc-on-builder-channel-loss-93CH-5090803" target="_blank" rel="noopener">Investing.com 12/16</a></li><li>베코 카시네타 '25~'27년 투자 약 1억3,600만 유로<a class="s" href="https://ameve.eu/beko-a-cassinetta-calo-produzione-e-allarme-per-il-futuro-del-sito/" target="_blank" rel="noopener">AmeVe Blog  12/19</a></li></ul></div></div></div>
+  <div class="ins"><div class="ins-h">시사점</div><ul><li>서유럽 가전 생산이 <b class="neg">감원과 저원가국 이전</b>으로 축소되는 흐름</li><li>美 건설사 공급 채널은 월풀에서 삼성·LG로 이동하는 구도</li></ul></div></div>
+  <footer class="ft"><span class="lg"><span><em></em>확정</span><span><em class="d"></em>검토·추진 중</span></span><span class="pg">9 / 9</span></footer>
+  <div class="rail"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <aside class="notes"></aside>
+</section><div id="art"><div class="bg"></div></div></div>
+<div id="pv"><div class="clock"><span class="pos"></span><b class="el">00:00</b></div><div class="next"></div><div class="nt"></div></div>
+<div class="hint">← → 넘기기 · F 전체화면</div><script>
+const S=[...document.querySelectorAll('.slide')];let i=0,art=null;const PV=location.search.includes('presenter');
+const ch='BroadcastChannel' in window?new BroadcastChannel('cardnews-'+document.title):null;
+const AR=document.getElementById('art'),t0=Date.now();
+if(PV)document.body.classList.add('pv');
+function fit(){const st=document.getElementById('stage');
+ if(PV){const w=Math.min((innerWidth-72)*0.58,(innerHeight-48)*16/9);st.style.transform=`scale(${w/1280})`;
+  document.documentElement.style.setProperty('--pvw',(innerWidth-72-w)+'px');return}
+ const k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function render(){S.forEach((s,j)=>s.classList.toggle('on',j===i));
+ S.forEach(s=>s.querySelectorAll('.rail span').forEach((r,j)=>r.classList.toggle('on',j<=i)));
+ if(PV){const n=S[i].querySelector('.notes');document.querySelector('#pv .nt').innerHTML=n?n.innerHTML:'';
+  const nx=S[i+1];document.querySelector('#pv .next').innerHTML='다음 <b>'+(nx?nx.dataset.h:'끝')+'</b>';
+  document.querySelector('#pv .pos').textContent=(i+1)+' / '+S.length}}
+function send(m){if(ch)ch.postMessage(m)}
+function showArt(id,quiet){art=id;AR.classList.toggle('on',!!id);
+ AR.querySelectorAll('.ap').forEach(p=>p.classList.toggle('on',p.dataset.id===id));
+ if(id){const c=AR.querySelector('.ap.on .ap-c');if(c)c.scrollTop=0}
+ if(!quiet)send({art:id})}
+function go(n,quiet){showArt(null,true);i=Math.max(0,Math.min(S.length-1,n));render();
+ if(!PV)history.replaceState(null,'','#'+(i+1));if(!quiet)send({i})}
+if(ch)ch.onmessage=ev=>{const m=ev.data;if('i' in m)go(m.i,true);else showArt(m.art,true)};
+addEventListener('resize',fit);
+addEventListener('keydown',ev=>{const k=ev.key;
+ if(art){const c=AR.querySelector('.ap.on .ap-c');
+  if(k==='Escape')showArt(null);
+  else if(['ArrowDown','PageDown',' '].includes(k)){c.scrollBy({top:k==='ArrowDown'?80:400});ev.preventDefault()}
+  else if(['ArrowUp','PageUp'].includes(k)){c.scrollBy({top:k==='ArrowUp'?-80:-400});ev.preventDefault()}
+  return}
+ if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){go(i+1);ev.preventDefault()}
+ else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){go(i-1);ev.preventDefault()}
+ else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+ else if((k==='p'||k==='P')&&!document.body.dataset.pub){if(!PV)open(location.pathname+'?presenter#'+(i+1),'pv','width=1400,height=820')}
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('stage').addEventListener('click',ev=>{
+ if(ev.target.closest('a'))return;
+ if(art){if(ev.target.closest('.ap-x')||ev.target.classList.contains('bg'))showArt(null);return}
+ const a=ev.target.closest('[data-art]');if(a){showArt(a.dataset.art);return}
+ const g=ev.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const r=ev.currentTarget.getBoundingClientRect();go(ev.clientX>r.left+r.width/2?i+1:i-1)});
+if(PV)setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.querySelector('#pv .el').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+fit();
+const q=new URLSearchParams(location.search);go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1),true);
+if(q.get('art'))showArt(q.get('art'),true);
+</script></body></html>
